@@ -1,0 +1,22 @@
+{
+  "name": "guitarshelf",
+  "version": "1.0.0",
+  "description": "GuitarShelf: keep track of the guitars you own and want (CSC 372 term project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node db/setup.js"
+  },
+  "author": "Arodi Kapuadi",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-session": "^2.1.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

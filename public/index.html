@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GuitarShelf: keep track of the guitars you own and the ones you want.">
+  <title>GuitarShelf</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>🎸 GuitarShelf</h1>
+        <p class="tagline">Keep track of the guitars you own and the ones you want.</p>
+      </div>
+      <div class="user-bar" aria-live="polite">
+        <span id="user-status">Not logged in</span>
+        <button id="logout-btn" type="button" class="btn-light hidden">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+
+    <!-- ===== Logged OUT ===== -->
+    <section id="auth-section" class="card" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">Log in</h2>
+      <p class="hint">Try <strong>demo</strong> / <strong>password123</strong>, or sign up for your own shelf.</p>
+      <form id="auth-form" novalidate>
+        <label for="auth-username">Username</label>
+        <input id="auth-username" name="username" type="text" autocomplete="username" required>
+
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
+
+        <div class="button-row">
+          <button type="submit" data-action="login">Log in</button>
+          <button type="submit" data-action="register" class="btn-secondary">Sign up</button>
+        </div>
+      </form>
+      <p id="auth-message" class="message" role="status"></p>
+    </section>
+
+    <section id="about-section" class="card" aria-labelledby="about-heading">
+      <h2 id="about-heading">What is GuitarShelf?</h2>
+      <ul>
+        <li>Save every guitar you own, with the year, price, and notes.</li>
+        <li>Keep a wishlist of guitars you want next.</li>
+        <li>See what your collection is worth and what your wishlist costs.</li>
+        <li>Switch prices to euros, pounds, yen, and more with live exchange rates.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Logged IN ===== -->
+    <section id="summary-section" class="card wide hidden" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">My shelf</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-label">Guitars I own</p>
+          <p class="stat-value" id="owned-count">0</p>
+          <p class="stat-sub">Worth <span id="owned-total">$0</span></p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">On my wishlist</p>
+          <p class="stat-value" id="wish-count">0</p>
+          <p class="stat-sub">Costs <span id="wish-total">$0</span></p>
+        </div>
+        <div class="stat">
+          <label for="currency" class="stat-label">Show prices in</label>
+          <select id="currency">
+            <option value="USD">US Dollar ($)</option>
+            <option value="EUR">Euro (€)</option>
+            <option value="GBP">British Pound (£)</option>
+            <option value="CAD">Canadian Dollar</option>
+            <option value="MXN">Mexican Peso</option>
+            <option value="JPY">Japanese Yen (¥)</option>
+            <option value="AUD">Australian Dollar</option>
+          </select>
+          <p class="stat-sub" id="rate-info">Live rates from the Frankfurter API</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="form-section" class="card hidden" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add a guitar</h2>
+      <form id="guitar-form">
+        <input type="hidden" id="guitar-id">
+
+        <div class="two-col">
+          <div>
+            <label for="g-brand">Brand</label>
+            <input id="g-brand" type="text" maxlength="50" placeholder="ex. Fender" required>
+          </div>
+          <div>
+            <label for="g-model">Model</label>
+            <input id="g-model" type="text" maxlength="50" placeholder="ex. Telecaster" required>
+          </div>
+          <div>
+            <label for="g-type">Type</label>
+            <select id="g-type" required>
+              <option value="electric">Electric</option>
+              <option value="acoustic">Acoustic</option>
+              <option value="bass">Bass</option>
+              <option value="classical">Classical</option>
+            </select>
+          </div>
+          <div>
+            <label for="g-status">Owned or wishlist?</label>
+            <select id="g-status" required>
+              <option value="owned">I own it</option>
+              <option value="wishlist">Wishlist</option>
+            </select>
+          </div>
+          <div>
+            <label for="g-year">Year <span class="optional">(optional)</span></label>
+            <input id="g-year" type="number" min="1900" max="2100" step="1">
+          </div>
+          <div>
+            <label for="g-price">Price in USD <span class="optional">(optional)</span></label>
+            <input id="g-price" type="number" min="0" step="0.01">
+          </div>
+        </div>
+
+        <label for="g-notes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="g-notes" rows="2" maxlength="500"></textarea>
+
+        <div class="button-row">
+          <button id="form-submit" type="submit">Add guitar</button>
+          <button id="form-cancel" type="button" class="btn-secondary hidden">Cancel edit</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status"></p>
+    </section>
+
+    <section id="list-section" class="card hidden" aria-labelledby="list-heading">
+      <h2 id="list-heading">My guitars</h2>
+      <form id="filter-form" class="two-col">
+        <div>
+          <label for="filter-status">Show</label>
+          <select id="filter-status">
+            <option value="">Everything</option>
+            <option value="owned">Owned</option>
+            <option value="wishlist">Wishlist</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-type">Type</label>
+          <select id="filter-type">
+            <option value="">All types</option>
+            <option value="electric">Electric</option>
+            <option value="acoustic">Acoustic</option>
+            <option value="bass">Bass</option>
+            <option value="classical">Classical</option>
+          </select>
+        </div>
+      </form>
+      <p id="list-message" class="message" role="status"></p>
+      <ul id="guitar-list" class="guitar-list"></ul>
+    </section>
+
+    <!-- Shows each API call so I can point at it in the demo -->
+    <section id="log-section" class="card wide" aria-labelledby="log-heading">
+      <h2 id="log-heading">API activity</h2>
+      <p class="hint">Every request this page sends to my server shows up here.</p>
+      <ol id="api-log" class="api-log"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>GuitarShelf by Arodi Kapuadi · CSC 372 term project · Exchange rates from <a href="https://frankfurter.dev">Frankfurter</a></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

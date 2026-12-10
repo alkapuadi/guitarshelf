@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables (has my database URL and session secret)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+.vscode/

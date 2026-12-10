@@ -1,0 +1,342 @@
+/* styles.css - layout for GuitarShelf. Mobile first, then 2 columns on wider screens. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f6f1ea;
+  color: #2a211b;
+  line-height: 1.5;
+}
+
+/* Keyboard users can jump past the header */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* Header (dark wood color) */
+.site-header {
+  background: #4a2c1a;
+  color: #fff;
+  padding: 1.25rem 1rem;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header h1 {
+  margin: 0;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  opacity: 0.9;
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-bar button {
+  margin-top: 0;
+}
+
+/* Page layout: 1 column on phones */
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+/* 2 columns on tablets and laptops */
+@media (min-width: 800px) {
+  .layout {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+/* Forms */
+label {
+  display: block;
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.optional {
+  font-weight: 400;
+  color: #6b5d52;
+  font-size: 0.85rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #8a7b6f;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.75rem;
+}
+
+button {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid #b5541c;
+  border-radius: 4px;
+  background: #b5541c;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8f4214;
+  border-color: #8f4214;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #8f4214;
+}
+
+.btn-secondary:hover {
+  background: #fbeee4;
+  color: #8f4214;
+}
+
+.btn-light {
+  background: #fff;
+  color: #4a2c1a;
+  border-color: #fff;
+}
+
+.btn-light:hover {
+  background: #f6f1ea;
+  border-color: #f6f1ea;
+}
+
+.btn-danger {
+  background: #fff;
+  color: #b00020;
+  border-color: #b00020;
+}
+
+.btn-danger:hover {
+  background: #fdecee;
+  border-color: #b00020;
+}
+
+/* Clear focus outline for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #2a7fbf;
+  outline-offset: 2px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Summary numbers */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat {
+  background: #f6f1ea;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.stat p {
+  margin: 0;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: #6b5d52;
+  margin-top: 0;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4a2c1a;
+}
+
+.stat-sub {
+  color: #4a3a2f;
+}
+
+.stat select {
+  margin: 0.35rem 0;
+}
+
+/* Text */
+.hint,
+.meta {
+  color: #5c4f45;
+  font-size: 0.92rem;
+}
+
+.message:empty {
+  display: none;
+}
+
+.success {
+  color: #1b7a33;
+  font-weight: 600;
+}
+
+.error {
+  color: #b00020;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Guitar list */
+.guitar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.guitar-list li {
+  border: 1px solid #e2d6cb;
+  border-left: 6px solid #b5541c;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.guitar-list li.wishlist {
+  border-left-color: #2a7fbf;
+}
+
+.guitar-list h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.guitar-list p {
+  margin: 0.25rem 0;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.guitar-list .actions button {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.75rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: #f6f1ea;
+  color: #4a2c1a;
+  font-size: 0.8rem;
+  margin-right: 0.25rem;
+}
+
+.tag.owned {
+  background: #fbeee4;
+  color: #8f4214;
+}
+
+.tag.wishlist {
+  background: #e4f0f9;
+  color: #1d5f91;
+}
+
+/* API activity log */
+.api-log {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.api-log .ok {
+  color: #1b7a33;
+}
+
+.api-log .bad {
+  color: #b00020;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  color: #5c4f45;
+  font-size: 0.9rem;
+}
