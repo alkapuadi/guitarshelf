@@ -1,4 +1,23 @@
-/* styles.css - layout for GuitarShelf. Mobile first, then 2 columns on wider screens. */
+/* styles.css - GuitarShelf, dark "studio at night" look.
+   Near-black walls, warm amber lamp light, orange accents.
+   Mobile first, then 2 columns on wider screens. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0f0e0d;
+  --panel: #1a1816;
+  --panel-2: #221f1c;
+  --line: #322d28;
+  --ink: #f3ede6;
+  --muted: #b3a596;
+  --amber: #f0a868;
+  --orange: #e2793a;
+  --orange-dark: #c9612a;
+  --blue: #6fb3dd;
+  --red: #ff7a6b;
+  --green: #6fd49a;
+  --width: 1120px;
+}
 
 * {
   box-sizing: border-box;
@@ -6,10 +25,27 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f6f1ea;
-  color: #2a211b;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
   line-height: 1.5;
+  min-height: 100vh;
+  /* warm lamp glow at the top of a dark room */
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(240, 168, 104, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 110%, rgba(226, 121, 58, 0.08), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--amber);
 }
 
 /* Keyboard users can jump past the header */
@@ -17,7 +53,8 @@ body {
   position: absolute;
   left: -999px;
   top: 0;
-  background: #fff;
+  background: var(--amber);
+  color: #1a0f08;
   padding: 0.5rem 1rem;
   z-index: 10;
 }
@@ -26,15 +63,19 @@ body {
   left: 0.5rem;
 }
 
-/* Header (dark wood color) */
+/* Header: like acoustic wall panels, with a warm light strip under it */
 .site-header {
-  background: #4a2c1a;
-  color: #fff;
-  padding: 1.25rem 1rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 28px),
+    #0b0a09;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(240, 168, 104, 0.25), 0 8px 30px rgba(240, 168, 104, 0.06);
+  padding: 1rem;
 }
 
 .header-inner {
-  max-width: 1100px;
+  /* same width as the page content below, so the logo lines up */
+  max-width: calc(var(--width) - 2rem);
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -45,138 +86,147 @@ body {
 
 .site-header h1 {
   margin: 0;
+  font-size: 1.6rem;
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  letter-spacing: 0.5px;
 }
 
 .logo-icon {
-  width: 2.2rem;
-  height: 2.2rem;
-  color: #f0a868;
+  width: 2rem;
+  height: 2rem;
+  color: var(--amber);
 }
 
 .user-bar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  color: var(--muted);
 }
 
 .user-bar button {
   margin-top: 0;
 }
 
-/* Page layout: 1 column on phones */
+/* Page layout: 1 centered column on phones */
 .layout {
-  max-width: 1100px;
+  max-width: var(--width);
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1.5rem 1rem 2rem;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: start;
 }
 
-/* 2 columns on tablets and laptops */
-@media (min-width: 800px) {
+/* 2 even-ish columns on laptops */
+@media (min-width: 860px) {
   .layout {
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: 2rem;
   }
 
   .wide {
     grid-column: 1 / -1;
   }
+
+  /* the add form stays in view while scrolling a long list */
+  #form-section {
+    position: sticky;
+    top: 1rem;
+  }
 }
 
 .card {
-  background: #fff;
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .card h2 {
-  margin-top: 0;
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
 }
 
-/* Welcome banner (logged out) */
+/* Welcome banner (logged out): centered, like a stage */
 .hero {
-  background: linear-gradient(135deg, #4a2c1a, #7a4526);
-  color: #fff;
-  border-radius: 8px;
-  padding: 1.5rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  overflow: hidden;
+  gap: 1.75rem;
 }
 
 .hero h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.9rem;
-  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 800;
 }
 
 .hero p {
-  margin: 0;
-  font-size: 1.1rem;
-  max-width: 32rem;
-  opacity: 0.95;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  max-width: 34rem;
+  color: var(--muted);
 }
 
 .hero-photos {
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
   justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 520px;
 }
 
 .hero-photos img {
-  width: 30%;
-  max-width: 130px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 150px;
   aspect-ratio: 1 / 2;
   object-fit: cover;
-  border-radius: 6px;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(240, 168, 104, 0.08);
 }
 
 .hero-photos img:nth-child(2) {
-  transform: translateY(-10px);
-}
-
-@media (min-width: 800px) {
-  .hero {
-    grid-template-columns: 3fr 2fr;
-    padding: 2rem 2.5rem;
-  }
-
-  .hero h2 {
-    font-size: 2.4rem;
-  }
+  flex-grow: 1.15;
+  max-width: 170px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(240, 168, 104, 0.25);
 }
 
 /* Login box sits in the middle under the banner */
 .auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   justify-self: center;
+}
+
+.auth-card h2 {
+  text-align: center;
 }
 
 /* Forms */
 label {
   display: block;
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
   font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .optional {
   font-weight: 400;
-  color: #6b5d52;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -184,65 +234,79 @@ input,
 select,
 textarea {
   width: 100%;
-  padding: 0.55rem;
-  border: 1px solid #8a7b6f;
-  border-radius: 4px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #45403a;
+  border-radius: 8px;
   font: inherit;
-  background: #fff;
+  color: var(--ink);
+  background: #121110;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7d7268;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #5c554d;
 }
 
 .two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0 0.75rem;
 }
 
 button {
-  margin-top: 0.75rem;
-  padding: 0.55rem 1rem;
-  border: 2px solid #b5541c;
-  border-radius: 4px;
-  background: #b5541c;
-  color: #fff;
+  margin-top: 1rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  background: var(--orange);
+  color: #1a0f08;
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
 button:hover {
-  background: #8f4214;
-  border-color: #8f4214;
+  background: var(--amber);
+  border-color: var(--amber);
 }
 
 .btn-secondary {
-  background: #fff;
-  color: #8f4214;
+  background: transparent;
+  color: var(--amber);
+  border-color: #5a4636;
 }
 
 .btn-secondary:hover {
-  background: #fbeee4;
-  color: #8f4214;
+  background: rgba(240, 168, 104, 0.1);
+  border-color: var(--amber);
 }
 
 .btn-light {
-  background: #fff;
-  color: #4a2c1a;
-  border-color: #fff;
+  background: transparent;
+  color: var(--ink);
+  border-color: #45403a;
 }
 
 .btn-light:hover {
-  background: #f6f1ea;
-  border-color: #f6f1ea;
+  background: #1f1c19;
+  border-color: var(--muted);
 }
 
 .btn-danger {
-  background: #fff;
-  color: #b00020;
-  border-color: #b00020;
+  background: transparent;
+  color: var(--red);
+  border-color: #6a3a33;
 }
 
 .btn-danger:hover {
-  background: #fdecee;
-  border-color: #b00020;
+  background: rgba(255, 122, 107, 0.1);
+  border-color: var(--red);
 }
 
 /* Clear focus outline for keyboard users */
@@ -251,7 +315,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #2a7fbf;
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -261,23 +325,29 @@ textarea:focus-visible {
   gap: 0.5rem;
 }
 
-/* Summary numbers */
-.stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+.auth-card .button-row {
+  justify-content: center;
 }
 
-@media (min-width: 600px) {
+/* Summary numbers, like meters on a mixing desk */
+.stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
   .stats {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .stat {
-  background: #f6f1ea;
-  border-radius: 6px;
-  padding: 0.75rem 1rem;
+  background: #121110;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
 }
 
 .stat p {
@@ -286,18 +356,22 @@ textarea:focus-visible {
 
 .stat-label {
   font-weight: 600;
-  color: #6b5d52;
+  color: var(--muted);
   margin-top: 0;
+  font-size: 0.95rem;
 }
 
 .stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #4a2c1a;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--amber);
+  text-shadow: 0 0 18px rgba(240, 168, 104, 0.35);
 }
 
 .stat-sub {
-  color: #4a3a2f;
+  color: var(--ink);
 }
 
 .stat select {
@@ -307,12 +381,12 @@ textarea:focus-visible {
 /* Text */
 .hint,
 .meta {
-  color: #5c4f45;
+  color: var(--muted);
   font-size: 0.92rem;
 }
 
 .field-hint {
-  margin: 0.25rem 0 0;
+  margin: 0.3rem 0 0;
   font-size: 0.82rem;
 }
 
@@ -321,12 +395,12 @@ textarea:focus-visible {
 }
 
 .success {
-  color: #1b7a33;
+  color: var(--green);
   font-weight: 600;
 }
 
 .error {
-  color: #b00020;
+  color: var(--red);
   font-weight: 600;
 }
 
@@ -344,22 +418,27 @@ textarea:focus-visible {
 }
 
 .guitar-list li {
-  border: 1px solid #e2d6cb;
-  border-left: 6px solid #b5541c;
-  border-radius: 6px;
-  padding: 0.75rem;
+  background: #141311;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 0.85rem;
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 100px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
+}
+
+.guitar-list li.wishlist {
+  border-left-color: var(--blue);
 }
 
 /* Photo on the left of each guitar */
 .guitar-photo {
   width: 100px;
   height: 150px;
-  border-radius: 6px;
-  background: #f6f1ea;
+  border-radius: 8px;
+  background: #0b0a09;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -373,19 +452,15 @@ textarea:focus-visible {
 }
 
 .guitar-photo.no-photo {
-  color: #8a7b6f;
+  color: #7d7268;
   font-size: 0.8rem;
   text-transform: capitalize;
-  border: 2px dashed #d8c9bb;
-}
-
-.guitar-list li.wishlist {
-  border-left-color: #2a7fbf;
+  border: 1px dashed #45403a;
 }
 
 .guitar-list h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
 .guitar-list p {
@@ -394,39 +469,41 @@ textarea:focus-visible {
 
 .price {
   font-weight: 700;
+  color: var(--ink);
 }
 
 .guitar-list .actions button {
   margin-top: 0.5rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.35rem 0.8rem;
 }
 
 .tag {
   display: inline-block;
-  padding: 0 0.5rem;
+  padding: 0.05rem 0.55rem;
   border-radius: 999px;
-  background: #f6f1ea;
-  color: #4a2c1a;
+  background: #26221e;
+  color: var(--muted);
   font-size: 0.8rem;
   margin-right: 0.25rem;
 }
 
 .tag.owned {
-  background: #fbeee4;
-  color: #8f4214;
+  background: rgba(226, 121, 58, 0.15);
+  color: var(--amber);
 }
 
 .tag.wishlist {
-  background: #e4f0f9;
-  color: #1d5f91;
+  background: rgba(111, 179, 221, 0.15);
+  color: var(--blue);
 }
 
 /* Footer */
 .site-footer {
   text-align: center;
-  padding: 1rem;
-  color: #5c4f45;
+  padding: 1.5rem 1rem 2rem;
+  color: var(--muted);
   font-size: 0.9rem;
+  border-top: 1px solid #1f1c19;
 }
 
 .site-footer p {
@@ -435,4 +512,5 @@ textarea:focus-visible {
 
 .site-footer .credits {
   font-size: 0.78rem;
+  color: #8a7e72;
 }
