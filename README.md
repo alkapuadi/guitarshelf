@@ -2,7 +2,7 @@
 
 GuitarShelf is a web app for keeping track of your guitars. You can save the guitars you own, keep a wishlist of the ones you want, and see what your collection is worth. Prices can be switched to other currencies using live exchange rates. This is my CSC 372 term project.
 
-**Live app:** https://YOUR-APP-NAME.onrender.com <!-- put your Render URL here -->
+**Live app:** https://guitarshelf.onrender.com
 
 **Demo login:** username `demo`, password `password123` (or sign up for your own account)
 
