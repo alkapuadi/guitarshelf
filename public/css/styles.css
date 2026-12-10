@@ -421,24 +421,6 @@ textarea:focus-visible {
   color: #1d5f91;
 }
 
-/* API activity log */
-.api-log {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.85rem;
-  max-height: 200px;
-  overflow-y: auto;
-  margin: 0;
-  padding-left: 1.5rem;
-}
-
-.api-log .ok {
-  color: #1b7a33;
-}
-
-.api-log .bad {
-  color: #b00020;
-}
-
 /* Footer */
 .site-footer {
   text-align: center;

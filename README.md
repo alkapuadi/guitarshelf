@@ -17,7 +17,6 @@ GuitarShelf is a web app for keeping track of your guitars. You can save the gui
 - See how many guitars you own and what they're worth, plus what your wishlist costs
 - Show every price in euros, pounds, yen, and more with live exchange rates
 - Everyone only sees their own guitars
-- An "API activity" box that shows every request the page sends (method, URL, and status code)
 - Works on phones and laptops
 
 ## Tech I used

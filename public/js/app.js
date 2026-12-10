@@ -24,8 +24,6 @@ function $(id) {
 
 /**
  * Sends a request to my API and returns { ok, status, data }.
- * Also adds a line to the "API activity" box so I can show the
- * routes working during my demo.
  */
 async function api(method, url, body) {
   const options = { method, headers: {} };
@@ -38,7 +36,6 @@ async function api(method, url, body) {
   try {
     response = await fetch(url, options);
   } catch (err) {
-    logCall(method, url, "network error", false);
     return { ok: false, status: 0, data: { error: "Can't reach the server." } };
   }
 
@@ -48,17 +45,7 @@ async function api(method, url, body) {
   } catch (err) {
     // Some responses might not have a body. That's fine.
   }
-  logCall(method, url, response.status, response.ok);
   return { ok: response.ok, status: response.status, data };
-}
-
-/** Adds a line like "PUT /api/guitars/3 → 200" to the activity box. */
-function logCall(method, url, status, ok) {
-  const li = document.createElement("li");
-  li.className = ok ? "ok" : "bad";
-  const time = new Date().toLocaleTimeString();
-  li.textContent = `${time}  ${method} ${url} → ${status}`;
-  $("api-log").prepend(li);
 }
 
 /** Shows a message in a <p>. type is "success" or "error". */
