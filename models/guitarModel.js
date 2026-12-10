@@ -8,7 +8,7 @@
 
 const pool = require("../db/connection");
 
-const COLUMNS = "id, user_id, brand, model, type, status, year, price, notes, created_at";
+const COLUMNS = "id, user_id, brand, model, type, status, year, price, notes, image_url, created_at";
 
 /**
  * Postgres sends NUMERIC back as a string (ex. "799.00"),
@@ -53,10 +53,10 @@ async function getById(id) {
  */
 async function create(userId, g) {
   const { rows } = await pool.query(
-    `INSERT INTO guitars (user_id, brand, model, type, status, year, price, notes)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    `INSERT INTO guitars (user_id, brand, model, type, status, year, price, notes, image_url)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      RETURNING ${COLUMNS}`,
-    [userId, g.brand, g.model, g.type, g.status, g.year, g.price, g.notes]
+    [userId, g.brand, g.model, g.type, g.status, g.year, g.price, g.notes, g.image_url]
   );
   return clean(rows[0]);
 }
@@ -67,10 +67,10 @@ async function create(userId, g) {
 async function update(id, g) {
   const { rows } = await pool.query(
     `UPDATE guitars
-     SET brand = $1, model = $2, type = $3, status = $4, year = $5, price = $6, notes = $7
-     WHERE id = $8
+     SET brand = $1, model = $2, type = $3, status = $4, year = $5, price = $6, notes = $7, image_url = $8
+     WHERE id = $9
      RETURNING ${COLUMNS}`,
-    [g.brand, g.model, g.type, g.status, g.year, g.price, g.notes, id]
+    [g.brand, g.model, g.type, g.status, g.year, g.price, g.notes, g.image_url, id]
   );
   return clean(rows[0]);
 }

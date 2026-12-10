@@ -19,5 +19,10 @@ CREATE TABLE IF NOT EXISTS guitars (
   year       INTEGER,
   price      NUMERIC(10, 2),
   notes      TEXT,
+  image_url  TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- I added photos after the table was already made on Neon,
+-- so this adds the column to the old table if it's missing.
+ALTER TABLE guitars ADD COLUMN IF NOT EXISTS image_url TEXT;

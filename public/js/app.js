@@ -81,7 +81,7 @@ function money(usd) {
 /** Shows or hides parts of the page depending on if someone is logged in. */
 function updateAuthUI() {
   const loggedIn = Boolean(currentUser);
-  ["auth-section", "about-section"].forEach((id) => $(id).classList.toggle("hidden", loggedIn));
+  ["auth-section", "welcome-section"].forEach((id) => $(id).classList.toggle("hidden", loggedIn));
   ["summary-section", "form-section", "list-section"].forEach((id) =>
     $(id).classList.toggle("hidden", !loggedIn)
   );
@@ -190,6 +190,13 @@ function renderGuitars() {
     const li = document.createElement("li");
     li.className = g.status;
 
+    // Left side: the photo (or a placeholder if there isn't one)
+    li.appendChild(makePhoto(g));
+
+    // Right side: everything else
+    const info = document.createElement("div");
+    info.className = "guitar-info";
+
     const title = document.createElement("h3");
     title.textContent = `${g.brand} ${g.model}`;
 
@@ -220,13 +227,13 @@ function renderGuitars() {
       }
     }
 
-    li.append(title, tags, price);
+    info.append(title, tags, price);
 
     if (g.notes) {
       const notes = document.createElement("p");
       notes.className = "meta";
       notes.textContent = g.notes;
-      li.appendChild(notes);
+      info.appendChild(notes);
     }
 
     const actions = document.createElement("div");
@@ -236,7 +243,7 @@ function renderGuitars() {
     if (g.status === "wishlist") {
       const gotIt = document.createElement("button");
       gotIt.type = "button";
-      gotIt.textContent = "I got it! 🎉";
+      gotIt.textContent = "I got it!";
       gotIt.setAttribute("aria-label", `Mark ${name} as owned`);
       gotIt.addEventListener("click", () => markOwned(g));
       actions.appendChild(gotIt);
@@ -257,9 +264,35 @@ function renderGuitars() {
     deleteBtn.addEventListener("click", () => deleteGuitar(g));
 
     actions.append(editBtn, deleteBtn);
-    li.appendChild(actions);
+    info.appendChild(actions);
+    li.appendChild(info);
     list.appendChild(li);
   });
+}
+
+/** Makes the guitar's photo. If there's no photo, or the link is broken, shows a placeholder. */
+function makePhoto(g) {
+  const box = document.createElement("div");
+  box.className = "guitar-photo";
+
+  const showPlaceholder = () => {
+    box.innerHTML = "";
+    box.classList.add("no-photo");
+    box.textContent = g.type;
+  };
+
+  if (!g.image_url) {
+    showPlaceholder();
+    return box;
+  }
+
+  const img = document.createElement("img");
+  img.src = g.image_url;
+  img.alt = `${g.brand} ${g.model}`;
+  img.loading = "lazy";
+  img.addEventListener("error", showPlaceholder);
+  box.appendChild(img);
+  return box;
 }
 
 /* ---------- CREATE / UPDATE ---------- */
@@ -273,7 +306,8 @@ function readForm() {
     status: $("g-status").value,
     year: $("g-year").value,
     price: $("g-price").value,
-    notes: $("g-notes").value
+    notes: $("g-notes").value,
+    image_url: $("g-image").value
   };
 }
 
@@ -287,6 +321,7 @@ function startEdit(g) {
   $("g-year").value = g.year ?? "";
   $("g-price").value = g.price ?? "";
   $("g-notes").value = g.notes ?? "";
+  $("g-image").value = g.image_url ?? "";
 
   $("form-heading").textContent = `Edit: ${g.brand} ${g.model}`;
   $("form-submit").textContent = "Save changes";

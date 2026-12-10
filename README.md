@@ -1,4 +1,4 @@
-# 🎸 GuitarShelf
+# GuitarShelf
 
 GuitarShelf is a web app for keeping track of your guitars. You can save the guitars you own, keep a wishlist of the ones you want, and see what your collection is worth. Prices can be switched to other currencies using live exchange rates. This is my CSC 372 term project.
 
@@ -11,7 +11,7 @@ GuitarShelf is a web app for keeping track of your guitars. You can save the gui
 ## What it can do
 
 - Sign up, log in, and log out
-- Add, edit, and delete guitars (brand, model, type, year, price, notes)
+- Add, edit, and delete guitars (brand, model, type, year, price, photo, notes)
 - Mark a guitar as **owned** or **wishlist**, and move it to owned with an "I got it!" button
 - Filter by owned/wishlist and by type (electric, acoustic, bass, classical)
 - See how many guitars you own and what they're worth, plus what your wishlist costs
@@ -44,9 +44,9 @@ GuitarShelf is a web app for keeping track of your guitars. You can save the gui
 Two tables:
 
 - **users** - `id`, `username`, `password_hash`, `created_at`
-- **guitars** - `id`, `user_id`, `brand`, `model`, `type`, `status`, `year`, `price`, `notes`, `created_at`
+- **guitars** - `id`, `user_id`, `brand`, `model`, `type`, `status`, `year`, `price`, `notes`, `image_url`, `created_at`
 
-Each user can have many guitars (`guitars.user_id` points to `users.id`). `type` can only be electric, acoustic, bass, or classical, and `status` can only be owned or wishlist (the database checks this too). `year`, `price`, and `notes` are optional. Prices are saved in US dollars.
+Each user can have many guitars (`guitars.user_id` points to `users.id`). `type` can only be electric, acoustic, bass, or classical, and `status` can only be owned or wishlist (the database checks this too). `year`, `price`, `notes`, and `image_url` (a link to a photo) are optional. Prices are saved in US dollars.
 
 ## API routes
 
@@ -65,7 +65,7 @@ Each user can have many guitars (`guitars.user_id` points to `users.id`). `type`
 
 Example body for POST and PUT:
 ```json
-{ "brand": "Fender", "model": "Telecaster", "type": "electric", "status": "owned", "year": 2020, "price": 899.99, "notes": "Butterscotch" }
+{ "brand": "Fender", "model": "Telecaster", "type": "electric", "status": "owned", "year": 2020, "price": 899.99, "notes": "Butterscotch", "image_url": "https://example.com/tele.jpg" }
 ```
 
 **Status codes:** 200 OK, 201 created, 400 bad input, 401 not logged in / wrong password, 403 not your guitar, 404 not found, 409 username taken, 502/504 exchange rate service is down, 500 server error.
@@ -96,6 +96,15 @@ Example body for POST and PUT:
    - Environment variables: `DATABASE_URL`, `SESSION_SECRET`, and `NODE_ENV=production`
 4. Render builds it and gives me the live URL.
 
+## Photo credits
+
+The demo guitar photos are saved in `public/images` and come from Wikimedia Commons:
+
+- Gibson Les Paul: "Full front R9 Les Paul" by Lightburst, CC BY-SA 4.0
+- Fender Stratocaster: "Fender Stratocaster 004-2", public domain
+- Fender Precision Bass: "Fender Precision Bass", public domain
+- Yamaha acoustic: "Yamaha Acoustic Guitar FG-331v2" by Veradrive, CC0
+
 ## Reflection
 
 ### Design choices
@@ -112,6 +121,7 @@ Example body for POST and PUT:
 - **Changing my idea:** I first built a trivia app, then decided I wanted to do something with guitars. Because my code was split into routes, controllers, and models, I could keep the login and database setup and only rewrite the guitar parts.
 - **Prices came back as text:** Postgres sends `NUMERIC` values back as strings like `"799.00"`, so my totals were wrong at first. I fixed it by turning price into a number in the model before sending it out.
 - **Only touching your own guitars:** At first anyone logged in could open someone else's guitar by changing the id in the URL. I added a check that compares the guitar's `user_id` to the logged-in user and sends a 403 if they don't match.
+- **Adding photos later:** I added photos after my table was already on Neon. `CREATE TABLE IF NOT EXISTS` skips a table that already exists, so the new column never showed up. I fixed it with `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, and gave the demo guitars their photos when the server starts.
 - **Optional fields:** An empty year or price box sends `""`, which would break the database. I made the controller turn empty values into `null` and check that year and price are real numbers.
 - **Getting the database connected:** My first `.env` still had the placeholder text, so the app couldn't find the database. I learned to read the error (`ENOTFOUND`) and check what my `.env` actually had in it.
 
@@ -124,7 +134,7 @@ Example body for POST and PUT:
 
 ### Future work
 
-- Photo upload for each guitar
+- Upload photos from my computer instead of pasting a link
 - Track strings, pedals, and amps too, not just guitars
 - Price history so I can see if a guitar on my wishlist gets cheaper
 - Share your shelf with a public link

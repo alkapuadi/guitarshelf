@@ -15,16 +15,28 @@ const pool = require("./connection");
 
 const DEMO_USER = { username: "demo", password: "password123" };
 
+// Photos are saved in public/images (from Wikimedia Commons, see README).
 const starterGuitars = [
-  { brand: "Fender", model: "Stratocaster", type: "electric", status: "owned", year: 2019, price: 799, notes: "My first electric. Sunburst." },
-  { brand: "Yamaha", model: "FG800", type: "acoustic", status: "owned", year: 2021, price: 219, notes: "Great for practicing." },
-  { brand: "Gibson", model: "Les Paul Standard", type: "electric", status: "wishlist", year: null, price: 2799, notes: "Dream guitar." },
-  { brand: "Fender", model: "Precision Bass", type: "bass", status: "wishlist", year: null, price: 1099, notes: null }
+  { brand: "Fender", model: "Stratocaster", type: "electric", status: "owned", year: 2019, price: 799, notes: "My first electric.", image_url: "/images/stratocaster.jpg" },
+  { brand: "Yamaha", model: "FG800", type: "acoustic", status: "owned", year: 2021, price: 219, notes: "Great for practicing.", image_url: "/images/yamaha-fg.jpg" },
+  { brand: "Gibson", model: "Les Paul Standard", type: "electric", status: "wishlist", year: null, price: 2799, notes: "Dream guitar.", image_url: "/images/les-paul.jpg" },
+  { brand: "Fender", model: "Precision Bass", type: "bass", status: "wishlist", year: null, price: 1099, notes: null, image_url: "/images/precision-bass.jpg" }
 ];
 
 async function setupDatabase() {
   const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
   await pool.query(schema);
+
+  // The demo guitars were made before I added photos, so give them
+  // their photo if they don't have one yet.
+  for (const g of starterGuitars) {
+    await pool.query(
+      `UPDATE guitars SET image_url = $1
+       WHERE image_url IS NULL AND brand = $2 AND model = $3
+         AND user_id = (SELECT id FROM users WHERE username = $4)`,
+      [g.image_url, g.brand, g.model, DEMO_USER.username]
+    );
+  }
 
   // Only add starter data if there are no guitars yet,
   // so restarting the server never makes duplicates.
@@ -48,9 +60,9 @@ async function setupDatabase() {
 
     for (const g of starterGuitars) {
       await client.query(
-        `INSERT INTO guitars (user_id, brand, model, type, status, year, price, notes)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-        [userId, g.brand, g.model, g.type, g.status, g.year, g.price, g.notes]
+        `INSERT INTO guitars (user_id, brand, model, type, status, year, price, notes, image_url)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        [userId, g.brand, g.model, g.type, g.status, g.year, g.price, g.notes, g.image_url]
       );
     }
     await client.query("COMMIT");

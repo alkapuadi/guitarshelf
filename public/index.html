@@ -13,8 +13,23 @@
   <header class="site-header">
     <div class="header-inner">
       <div>
-        <h1>🎸 GuitarShelf</h1>
-        <p class="tagline">Keep track of the guitars you own and the ones you want.</p>
+        <h1 class="logo">
+          <svg class="logo-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="sound-hole">
+                <rect width="64" height="64" fill="#fff"/>
+                <circle cx="32" cy="42" r="3.5" fill="#000"/>
+              </mask>
+            </defs>
+            <g transform="rotate(35 32 32)" fill="currentColor" mask="url(#sound-hole)">
+              <rect x="28.5" y="1" width="7" height="9" rx="2"/>
+              <rect x="30.5" y="8" width="3" height="28"/>
+              <circle cx="32" cy="40" r="8.5"/>
+              <circle cx="32" cy="51.5" r="10.5"/>
+            </g>
+          </svg>
+          GuitarShelf
+        </h1>
       </div>
       <div class="user-bar" aria-live="polite">
         <span id="user-status">Not logged in</span>
@@ -26,7 +41,19 @@
   <main id="main" class="layout">
 
     <!-- ===== Logged OUT ===== -->
-    <section id="auth-section" class="card" aria-labelledby="auth-heading">
+    <section id="welcome-section" class="hero wide" aria-labelledby="welcome-heading">
+      <div class="hero-text">
+        <h2 id="welcome-heading">Keep track of your guitars.</h2>
+        <p>Save the ones you own, make a wishlist for the ones you want, and see what it all costs in dollars, euros, yen, and more.</p>
+      </div>
+      <div class="hero-photos" aria-hidden="true">
+        <img src="images/stratocaster.jpg" alt="">
+        <img src="images/les-paul.jpg" alt="">
+        <img src="images/yamaha-fg.jpg" alt="">
+      </div>
+    </section>
+
+    <section id="auth-section" class="card wide auth-card" aria-labelledby="auth-heading">
       <h2 id="auth-heading">Log in</h2>
       <p class="hint">Try <strong>demo</strong> / <strong>password123</strong>, or sign up for your own shelf.</p>
       <form id="auth-form" novalidate>
@@ -42,16 +69,6 @@
         </div>
       </form>
       <p id="auth-message" class="message" role="status"></p>
-    </section>
-
-    <section id="about-section" class="card" aria-labelledby="about-heading">
-      <h2 id="about-heading">What is GuitarShelf?</h2>
-      <ul>
-        <li>Save every guitar you own, with the year, price, and notes.</li>
-        <li>Keep a wishlist of guitars you want next.</li>
-        <li>See what your collection is worth and what your wishlist costs.</li>
-        <li>Switch prices to euros, pounds, yen, and more with live exchange rates.</li>
-      </ul>
     </section>
 
     <!-- ===== Logged IN ===== -->
@@ -124,6 +141,10 @@
           </div>
         </div>
 
+        <label for="g-image">Photo link <span class="optional">(optional)</span></label>
+        <input id="g-image" type="text" inputmode="url" maxlength="500" placeholder="https://...">
+        <p class="hint field-hint">Right-click any guitar picture online, pick "Copy Image Address", and paste it here.</p>
+
         <label for="g-notes">Notes <span class="optional">(optional)</span></label>
         <textarea id="g-notes" rows="2" maxlength="500"></textarea>
 
@@ -171,6 +192,7 @@
 
   <footer class="site-footer">
     <p>GuitarShelf by Arodi Kapuadi · CSC 372 term project · Exchange rates from <a href="https://frankfurter.dev">Frankfurter</a></p>
+    <p class="credits">Demo guitar photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: Les Paul by Lightburst (CC BY-SA 4.0); Stratocaster and Precision Bass (public domain); Yamaha FG by Veradrive (CC0).</p>
   </footer>
 
   <script src="js/app.js"></script>

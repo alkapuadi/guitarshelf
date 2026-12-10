@@ -79,7 +79,18 @@ function readGuitarBody(body = {}) {
     return { error: "Notes must be 500 characters or less." };
   }
 
-  return { data: { brand, model, type, status, year, price, notes } };
+  // Photo is optional. It has to be a web link (http/https) or one of
+  // my own pictures in /images/ (that's what the demo guitars use).
+  const image_url = isBlank(body.image_url) ? null : String(body.image_url).trim();
+  if (image_url) {
+    const isWebLink = /^https?:\/\/\S+$/i.test(image_url);
+    const isMyImage = /^\/images\/[\w.-]+$/.test(image_url);
+    if ((!isWebLink && !isMyImage) || image_url.length > 500) {
+      return { error: "Photo link must start with http:// or https://" };
+    }
+  }
+
+  return { data: { brand, model, type, status, year, price, notes, image_url } };
 }
 
 /**
@@ -145,7 +156,7 @@ async function getOne(req, res, next) {
 
 /**
  * POST /api/guitars
- * Body: { brand, model, type, status, year?, price?, notes? }
+ * Body: { brand, model, type, status, year?, price?, notes?, image_url? }
  */
 async function create(req, res, next) {
   try {
